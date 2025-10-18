@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Unisex Vibe</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+  <!-- Fuentes y estilos -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="module" src="firebase-config.js" defer></script>
+  <script type="module" src="index.js" defer></script>
+</head>
+<body>
+<!-- HEADER -->
+<header class="main-header shadow-sm">
+  <div class="container d-flex justify-content-between align-items-center py-3">
+    <a href="index.html" class="logo fw-bold text-dark fs-3">🛍️ Unisex <span>Vibe</span></a>
+
+    <nav class="nav-links d-none d-md-flex">
+      <a href="index.html" class="nav-item active">Inicio</a>
+      <a href="productos.html" class="nav-item">Productos</a>
+    
+    </nav>
+
+    <div class="nav-buttons">
+      <button class="btn-cart" onclick="location.href='carrito.html'">
+        <i class="bi bi-cart3"></i> Carrito
+      </button>
+      <button class="btn-logout" id="btnLogout">Cerrar sesión</button>
+
+    
+    </div>
+  </div>
+</header>
+
+
+  <!-- SLIDER -->
+<section id="hero-carousel" class="carousel slide hero-slider" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/banner4.jpeg" class="d-block w-100" alt="Moda Unisex 1">
+      <div class="carousel-caption text-start">
+        <h2>Moda sin límites</h2>
+        <p>Tu estilo, tu vibra, tu esencia</p>
+        <button class="btn-slider" onclick="location.href='productos.html?cat=ellos'">Descubrir más</button>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images/banner6.jpeg" class="d-block w-100" alt="Moda Unisex 2">
+      <div class="carousel-caption text-start">
+        <h2>Diseños Unisex</h2>
+        <p>Comodidad y actitud para todos</p>
+        <button class="btn-slider" onclick="location.href='productos.html?cat=unisex'">Ver colección</button>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images/banner5.jpeg" class="d-block w-100" alt="Moda Unisex 3">
+      <div class="carousel-caption text-start">
+        <h2>Exprésate con estilo</h2>
+        <p>Lo que vistes dice quién eres</p>
+        <button class="btn-categoria" onclick="location.href='productos.html?cat=ellas'">Explorar</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#hero-carousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#hero-carousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</section>
+
+  <!-- CATEGORÍAS -->
+<section class="categorias text-center py-5">
+  <h2 class="fw-bold mb-4">Nuestras Categorías</h2>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="categoria-card p-4 shadow-sm rounded-4 bg-white">
+          <img src="images/hombre.jpg" alt="Hombres" class="img-fluid rounded-3 mb-3">
+          <h4>Hombre</h4>  
+          <button class="btn-categoria" onclick="location.href='productos.html?cat=ellos'">Ver más</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="categoria-card p-4 shadow-sm rounded-4 bg-white">
+          <img src="images/mujer.jpg" alt="Mujeres" class="img-fluid rounded-3 mb-3">
+          <h4>Mujer</h4>
+          <button class="btn-categoria" onclick="location.href='productos.html?cat=ellas'">Ver más</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="categoria-card p-4 shadow-sm rounded-4 bg-white">
+          <img src="images/cat3.jpg" alt="Unisex" class="img-fluid rounded-3 mb-3">
+          <h4>Unisex</h4>
+          <button class="btn-categoria" onclick="location.href='productos.html?cat=unisex'">Ver más</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- PRODUCTOS -->
+  <section class="productos text-center py-5">
+    <h2 class="fw-bold mb-4">Nuestros Productos Destacados</h2>
+    <div class="container">
+      <div class="row g-4" id="lista-productos">
+        <!-- Productos generados por index.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 bg-white shadow-sm mt-5">
+    <p class="mb-0">© 2025 Unisex Vibe — La moda que vibra contigo ✨</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

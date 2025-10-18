@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido realizado - Unisex Vibe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pedido-page">
+  <div class="pedido-container">
+    <div class="checkmark-circle">
+      <div class="checkmark draw"></div>
+    </div>
+
+    <h1>¡Pedido realizado con éxito!</h1>
+    <p>Tu referencia de pedido es: <strong id="pedidoRef"></strong></p>
+
+    <div id="resumen-pedido">
+      <h3>Resumen de tu pedido:</h3>
+      <ul id="lista-resumen"></ul>
+      <p><strong>Total:</strong> $<span id="total-pedido"></span></p>
+    </div>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">
+      🏠 Volver al inicio
+    </button>
+  </div>
+
+  <script>
+    // 🧾 Cargar datos del pedido desde localStorage
+    const pedido = JSON.parse(localStorage.getItem("ultimoPedido"));
+    const lista = document.getElementById("lista-resumen");
+    const ref = document.getElementById("pedidoRef");
+    const total = document.getElementById("total-pedido");
+
+    if (pedido) {
+      ref.textContent = pedido.referencia;
+      total.textContent = pedido.total.toLocaleString();
+      lista.innerHTML = pedido.items.map(p => `
+        <li>${p.nombre} - $${p.precio.toLocaleString()}</li>
+      `).join("");
+    } else {
+      lista.innerHTML = "<li>No hay información de pedido disponible.</li>";
+    }
+
+    // 🧹 Limpiar carrito después del pedido
+    localStorage.removeItem("carrito");
+  </script>
+</body>
+</html>

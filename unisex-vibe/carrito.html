@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito - Unisex Vibe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="main-header">
+  <h1>🛍️ Unisex Vibe</h1>
+  <nav>
+    <button class="nav-btn" onclick="location.href='index.html'">Inicio</button>
+    <button class="nav-btn" onclick="location.href='carrito.html'">Carrito 🛒</button>
+  </nav>
+</header>
+
+
+  <main>
+    <section class="carrito">
+      <h2>🛒 Tu carrito de compras</h2>
+
+      <div id="carrito-items" class="carrito-grid"></div>
+
+      <div class="total-row">
+        <h3 id="total" class="total">Total: $0</h3>
+        <button id="btn-pagar" class="btn-pagar" aria-disabled="true">Iniciar pago</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de pago -->
+  <div class="modal" id="pago-modal" aria-hidden="true">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="cerrar-pago" class="modal-close" title="Cerrar modal"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="modal-body">
+        <h3 id="modal-title">Método de pago</h3>
+        <p class="modal-sub">Selecciona tu método de pago — verás la referencia y el total.</p>
+
+        <div class="metodos-grid">
+          <button class="pago-opcion pago-nequi" data-metodo="Nequi" data-color="#00C853">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Nequi</span>
+          </button>
+
+          <button class="pago-opcion pago-banco" data-metodo="Bancolombia" data-color="#FFC20E">
+            <i class="fa-solid fa-building-columns"></i>
+            <span>Bancolombia</span>
+          </button>
+
+          <button class="pago-opcion pago-psp" data-metodo="PSP" data-color="#0d6efd">
+            <i class="fa-solid fa-wallet"></i>
+            <span>PSP</span>
+          </button>
+        </div>
+
+        <div id="referencia" class="referencia-area" aria-live="polite"></div>
+
+        <div class="modal-actions">
+          <button id="confirmar-pago" class="confirmar-pago" disabled>
+            <span class="spinner" id="spinner" aria-hidden="true"></span>
+            <span id="confirm-text">Confirmar pago</span>
+          </button>
+        </div>
+
+        <div id="mensaje-final" class="mensaje-final" aria-live="assertive"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="carrito.js"></script>
+</body>
+</html>
+                                  
